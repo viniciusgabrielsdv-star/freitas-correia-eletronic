@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase, isConfigured } from '../lib/supabase';
 const BRL = (v) => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const STATUS_LABEL = { comprada: 'Comprada', em_conserto: 'Em conserto', pronta: 'Pronta', vendida: 'Vendida' };
-function totalsFor(tv) { const exp = (tv.expenses || []).reduce((s, e) => s + Number(e.amount), 0); const sale = (tv.sales || [])[0] || null; return { exp, sale, custo: Number(tv.purchase_price) + exp, lucro: sale ? Number(sale.sale_price) - Number(tv.purchase_price) - exp : null }; }
+function totalsFor(tv) { const exp = (tv.expenses || []).reduce((s, e) => s + Number(e.amount), 0); const sale = Array.isArray(tv.sales) ? (tv.sales[0] || null) : (tv.sales || null); return { exp, sale, custo: Number(tv.purchase_price) + exp, lucro: sale ? Number(sale.sale_price) - Number(tv.purchase_price) - exp : null }; }
 export default function Home() {
  const [tvs, setTvs] = useState([]);
  const [loading, setLoading] = useState(true);
